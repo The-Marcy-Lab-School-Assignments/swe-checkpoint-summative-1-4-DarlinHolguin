@@ -78,6 +78,7 @@ button {
    Requirements:
    1. Header: Use Flexbox to place the <h1> and the
       search <form> side by side at all screen sizes.
+      
 
    2. Mobile default — Main layout: <aside> and
       #recipes-section should stack vertically by
@@ -96,3 +97,38 @@ button {
    Feel free to add additional styles beyond these
    requirements to make your app look great!
    ============================================= */
+header {
+  display: flex;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+}
+
+#recipes-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+#recipes-list li {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+#recipes-list img {
+  height: 160px;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  main {
+    flex-direction: row;
+  }
+
+  #recipes-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -15,7 +15,7 @@ import { renderRecipes, renderError } from './dom-helpers.js';
 // =============================================
 // TODO 1: The app needs a place to store recipes locally so filters
 // work without re-fetching. Create a RecipeCollection to hold them.
-
+const recipeCollection = new RecipeCollection('All Recipes');
 
 // =============================================
 // Part 2: Initialize — Load All Recipes on Page Load
@@ -24,6 +24,18 @@ const main = async () => {
   // TODO 2: When the app loads, the recipe grid should automatically populate.
   // If the fetch fails, an error message should appear instead.
   // Verify: open the browser — recipe cards should appear without any interaction.
+  const { data, error } = await getAllRecipes();
+
+  if (error) {
+    renderError(error);
+    return;
+  }
+
+  data.forEach((recipe) => {
+    recipeCollection.addRecipe(recipe);
+  });
+
+  renderRecipes(recipeCollection.getAll());
 };
 
 // =============================================
@@ -33,6 +45,19 @@ const handleSearchSubmit = async (event) => {
   // TODO 3: When the form is submitted, the grid should update to show
   // only recipes matching the search query.
   // Verify: type "pasta" and hit Search — the results should change.
+  event.preventDefault();
+
+  const searchInput = document.querySelector('#search-input');
+  const query = searchInput.value;
+
+  const { data, error } = await searchRecipes(query);
+
+  if (error) {
+    renderError(error);
+    return;
+  }
+
+  renderRecipes(data);
 };
 
 // =============================================
@@ -48,6 +73,13 @@ const handleFilterClick = (event) => {
   // TODO 4: When a filter button is clicked, only recipes of that meal type
   // should appear. "All" should restore the full list.
   // Verify: click each filter — the grid should update and the button should stay highlighted.
+  const filterType = btn.dataset.filter;
+
+  if (filterType === 'all') {
+    renderRecipes(recipeCollection.getAll());
+  } else {
+    renderRecipes(recipeCollection.filterByMealType(filterType));
+  }
 };
 
 // =============================================
@@ -55,3 +87,8 @@ const handleFilterClick = (event) => {
 // =============================================
 // TODO 5: Start the app and connect the event handlers so all three
 // features work: initial load, search, and filtering.
+// main();
+
+document.querySelector('#search-form').addEventListener('submit', handleSearchSubmit);
+document.querySelector('#filter-buttons').addEventListener('click', handleFilterClick);
+

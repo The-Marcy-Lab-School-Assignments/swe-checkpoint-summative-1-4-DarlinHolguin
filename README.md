@@ -1,6 +1,7 @@
 # Summative Checkpoint: Modules 1–4
 
 **Table of Contents:**
+
 - [Overview](#overview)
 - [Setup Instructions](#setup-instructions)
 - [What Resources Can I Use?](#what-resources-can-i-use)
@@ -44,6 +45,7 @@ This checkpoint covers the core skills from Modules 1–4:
 You will build a **Recipe Explorer** web app that fetches recipe data from the [DummyJSON Recipes API](https://dummyjson.com/recipes) and lets users browse, search, and filter recipes.
 
 **The completed app should:**
+
 - Display a grid of recipe cards fetched from the API
 - Allow users to search for recipes by name
 - Filter recipes by meal type (Breakfast, Lunch, Dinner, Snack) using locally stored data
@@ -54,46 +56,49 @@ You will build a **Recipe Explorer** web app that fetches recipe data from the [
 
 1. Clone the repository and navigate to this folder:
 
-    ```bash
-    cd swe-summative-checkpoint-1-4
-    ```
+   ```bash
+   cd swe-summative-checkpoint-1-4
+   ```
 
 2. Switch to a `draft` branch:
 
-    ```bash
-    git checkout -B draft
-    ```
+   ```bash
+   git checkout -B draft
+   ```
 
 3. Install dependencies:
 
-    ```bash
-    npm install
-    ```
+   ```bash
+   npm install
+   ```
 
 4. Start the development server:
 
-    ```bash
-    npm run dev
-    ```
+   ```bash
+   npm run dev
+   ```
 
-    Then open `http://localhost:5173` in your browser.
+   Then open `http://localhost:5173` in your browser.
 
 ---
 
 ## What Resources Can I Use?
 
 **Allowed:**
+
 - ✅ MDN Documentation
 - ✅ The Marcy Lab School GitBook
 - ✅ Your notes and previous assignments
 - ✅ Running code in the browser to test ideas
 
 **Not Allowed:**
+
 - ❌ AI tools (ChatGPT, Claude, Copilot, etc.)
 - ❌ Asking classmates for solutions
 - ❌ Searching for direct solutions online
 
 **If You're Stuck:**
+
 - Read the comments in each file carefully — they describe the expected behavior
 - Use `console.log()` to debug your code
 - Check the browser's DevTools console for errors
@@ -104,29 +109,30 @@ You will build a **Recipe Explorer** web app that fetches recipe data from the [
 ## Submission Instructions
 
 **Checklist before submitting:**
+
 - [ ] All questions in `SHORT_RESPONSE.md` are answered
-- [ ] All TODOs in `src/RecipeCollection.js` are implemented
-- [ ] All TODOs in `src/fetch-helpers.js` are implemented
-- [ ] All TODOs in `src/dom-helpers.js` are implemented
-- [ ] All TODOs in `src/main.js` are implemented
-- [ ] CSS layout requirements are met (Flexbox, Grid, responsive)
-- [ ] Short responses are proofread for grammar and spelling
-- [ ] Remove any `console.log` statements used for debugging
+- [x] All TODOs in `src/RecipeCollection.js` are implemented
+- [x] All TODOs in `src/fetch-helpers.js` are implemented
+- [x] All TODOs in `src/dom-helpers.js` are implemented
+- [x] All TODOs in `src/main.js` are implemented
+- [x] CSS layout requirements are met (Flexbox, Grid, responsive)
+- [x] Short responses are proofread for grammar and spelling
+- [x] Remove any `console.log` statements used for debugging
 
 **How to Submit:**
 
 1. Commit your changes:
 
-    ```bash
-    git add -A
-    git commit -m "Completed summative checkpoint"
-    ```
+   ```bash
+   git add -A
+   git commit -m "Completed summative checkpoint"
+   ```
 
 2. Push to GitHub:
 
-    ```bash
-    git push
-    ```
+   ```bash
+   git push
+   ```
 
 3. Create a pull request to merge `draft` into `main` and tag your instructor.
 
@@ -162,10 +168,10 @@ Recipe objects have the following shape:
 ```js
 const pizza = {
   id: 1,
-  name: 'Margherita Pizza',
-  difficulty: 'Easy',
+  name: "Margherita Pizza",
+  difficulty: "Easy",
   rating: 4.6,
-  mealType: ['Dinner', 'Lunch']
+  mealType: ["Dinner", "Lunch"],
 };
 ```
 
@@ -173,7 +179,7 @@ const pizza = {
 
 | Member                       | Type            | Description                                                         |
 | ---------------------------- | --------------- | ------------------------------------------------------------------- |
-| `#recipes`                   | Private field   | Array of recipe objects in this collection *(pre-provided)*         |
+| `#recipes`                   | Private field   | Array of recipe objects in this collection _(pre-provided)_         |
 | `constructor(name)`          | Constructor     | Gives the collection a name accessible as `this.name`               |
 | `addRecipe(recipe)`          | Instance method | Adds a recipe object to the collection                              |
 | `getAll()`                   | Instance method | Returns the recipes without exposing the private field directly     |
@@ -184,19 +190,37 @@ const pizza = {
 ### Example Usage
 
 ```js
-const myCollection = new RecipeCollection('Weeknight Dinners');
+const myCollection = new RecipeCollection("Weeknight Dinners");
 
-const pizza = { id: 1, name: 'Margherita Pizza', difficulty: 'Easy', rating: 4.6, mealType: ['Dinner'] };
-const pasta = { id: 2, name: 'Pasta Carbonara', difficulty: 'Medium', rating: 4.2, mealType: ['Dinner', 'Lunch'] };
-const oatmeal = { id: 3, name: 'Banana Oatmeal', difficulty: 'Easy', rating: 4.8, mealType: ['Breakfast'] };
+const pizza = {
+  id: 1,
+  name: "Margherita Pizza",
+  difficulty: "Easy",
+  rating: 4.6,
+  mealType: ["Dinner"],
+};
+const pasta = {
+  id: 2,
+  name: "Pasta Carbonara",
+  difficulty: "Medium",
+  rating: 4.2,
+  mealType: ["Dinner", "Lunch"],
+};
+const oatmeal = {
+  id: 3,
+  name: "Banana Oatmeal",
+  difficulty: "Easy",
+  rating: 4.8,
+  mealType: ["Breakfast"],
+};
 
 myCollection.addRecipe(pizza);
 myCollection.addRecipe(pasta);
 myCollection.addRecipe(oatmeal);
 
-console.log(myCollection.getNames());                       // ['Margherita Pizza', 'Pasta Carbonara', 'Banana Oatmeal']
-console.log(myCollection.getAverageRating());               // 4.5
-console.log(myCollection.filterByMealType('Dinner'));       // [pizza, pasta]
+console.log(myCollection.getNames()); // ['Margherita Pizza', 'Pasta Carbonara', 'Banana Oatmeal']
+console.log(myCollection.getAverageRating()); // 4.5
+console.log(myCollection.filterByMealType("Dinner")); // [pizza, pasta]
 ```
 
 To verify your implementation, uncomment `test()` at the bottom of `RecipeCollection.js` and run:
@@ -207,12 +231,12 @@ node src/RecipeCollection.js
 
 ### Requirements
 
-- [ ] `constructor` — `this.name` is set to the given name
-- [ ] `addRecipe()` — the recipe is stored in the collection
-- [ ] `getAll()` — returns a copy of the recipes, not a direct reference to the private array
-- [ ] `getNames()` — returns an array of recipe name strings
-- [ ] `getAverageRating()` — returns the average rating rounded to 1 decimal place; returns `0` for an empty collection
-- [ ] `filterByMealType()` — returns only recipes whose `mealType` array includes the given type
+- [x] `constructor` — `this.name` is set to the given name
+- [x] `addRecipe()` — the recipe is stored in the collection
+- [x] `getAll()` — returns a copy of the recipes, not a direct reference to the private array
+- [x] `getNames()` — returns an array of recipe name strings
+- [x] `getAverageRating()` — returns the average rating rounded to 1 decimal place; returns `0` for an empty collection
+- [x] `filterByMealType()` — returns only recipes whose `mealType` array includes the given type
 
 ---
 
@@ -220,7 +244,7 @@ node src/RecipeCollection.js
 
 **File:** `src/fetch-helpers.js`
 
-Implement two async functions that fetch data from the DummyJSON Recipes API. Read below for more details on those functions. 
+Implement two async functions that fetch data from the DummyJSON Recipes API. Read below for more details on those functions.
 
 ### API Reference
 
@@ -235,6 +259,7 @@ Implement two async functions that fetch data from the DummyJSON Recipes API. Re
 These two functions should have **no DOM interaction**.
 
 Each function returns `{ data, error }`:
+
 - On success: `{ data: <result>, error: null }`
 - On failure: `{ data: null, error: <error message string> }`
 
@@ -252,12 +277,12 @@ Fetches recipes matching the search query. On success, `data` is an array of mat
 
 ### Requirements
 
-- [ ] `getAllRecipes()` uses `async`/`await` and fetches from the correct URL
-- [ ] `getAllRecipes()` checks `response.ok` and throws on a failed response
-- [ ] `getAllRecipes()` returns `{ data: recipesArray, error: null }` on success and `{ data: null, error: message }` on failure
-- [ ] `searchRecipes()` uses `async`/`await` and fetches from the correct URL with the query string
-- [ ] `searchRecipes()` checks `response.ok` and throws on a failed response
-- [ ] `searchRecipes()` returns `{ data: recipesArray, error: null }` on success and `{ data: null, error: message }` on failure
+- [x] `getAllRecipes()` uses `async`/`await` and fetches from the correct URL
+- [x] `getAllRecipes()` checks `response.ok` and throws on a failed response
+- [x] `getAllRecipes()` returns `{ data: recipesArray, error: null }` on success and `{ data: null, error: message }` on failure
+- [x] `searchRecipes()` uses `async`/`await` and fetches from the correct URL with the query string
+- [x] `searchRecipes()` checks `response.ok` and throws on a failed response
+- [x] `searchRecipes()` returns `{ data: recipesArray, error: null }` on success and `{ data: null, error: message }` on failure
 
 ---
 
@@ -276,7 +301,7 @@ After this function runs, the page should show a card for each recipe with its i
 ```html
 <ul id="recipes-list">
   <li>
-    <img src="https://..." alt="Margherita Pizza">
+    <img src="https://..." alt="Margherita Pizza" />
     <h3>Margherita Pizza</h3>
     <p>Italian · Easy</p>
     <p>★ 4.6</p>
@@ -297,10 +322,10 @@ The `#error-message` element starts with the `.hidden` class in `index.html` —
 
 ### Requirements
 
-- [ ] `renderRecipes()` clears `#recipes-list` and updates the recipe count before rendering
-- [ ] `renderRecipes()` renders an `<img>`, `<h3>` (name), `<p>` (cuisine · difficulty), and `<p>` (★ rating) for each recipe
-- [ ] `renderError()` shows the message and removes `.hidden` when the message is truthy
-- [ ] `renderError()` clears the message and adds `.hidden` when the message is falsy
+- [x] `renderRecipes()` clears `#recipes-list` and updates the recipe count before rendering
+- [x] `renderRecipes()` renders an `<img>`, `<h3>` (name), `<p>` (cuisine · difficulty), and `<p>` (★ rating) for each recipe
+- [x] `renderError()` shows the message and removes `.hidden` when the message is truthy
+- [x] `renderError()` clears the message and adds `.hidden` when the message is falsy
 
 ---
 
@@ -324,11 +349,11 @@ Wire everything together using imports from the other three files. The starter c
 
 ### Requirements
 
-- [ ] A `RecipeCollection` instance is created before any functions run
-- [ ] On load, recipes are fetched, added to the collection, and rendered; an error message appears if the fetch fails
-- [ ] On search submit, the grid updates with matching results; an error message appears if the fetch fails
-- [ ] On filter click, the grid shows only recipes of the selected meal type; "All" restores the full list
-- [ ] `main()` is called and both event listeners (`submit` on `#search-form`, `click` on `#filter-buttons`) are attached
+- [x] A `RecipeCollection` instance is created before any functions run
+- [x] On load, recipes are fetched, added to the collection, and rendered; an error message appears if the fetch fails
+- [x] On search submit, the grid updates with matching results; an error message appears if the fetch fails
+- [x] On filter click, the grid shows only recipes of the selected meal type; "All" restores the full list
+- [x] `main()` is called and both event listeners (`submit` on `#search-form`, `click` on `#filter-buttons`) are attached
 
 ---
 
@@ -342,10 +367,10 @@ Use a **mobile-first** approach: write default styles for mobile, then use `min-
 
 ### Requirements
 
-- [ ] `<header>` uses Flexbox to place the title and search form side by side at all screen sizes
-- [ ] `<aside>` and `#recipes-section` stack vertically by default (mobile)
-- [ ] `#recipes-list` is a 1-column grid by default; each `<li>` is styled as a card (border, border-radius, padding)
-- [ ] At `min-width: 768px`, `<main>` switches to a side-by-side layout and `#recipes-list` becomes a multi-column grid
+- [x] `<header>` uses Flexbox to place the title and search form side by side at all screen sizes
+- [x] `<aside>` and `#recipes-section` stack vertically by default (mobile)
+- [x] `#recipes-list` is a 1-column grid by default; each `<li>` is styled as a card (border, border-radius, padding)
+- [x] At `min-width: 768px`, `<main>` switches to a side-by-side layout and `#recipes-list` becomes a multi-column grid
 
 ---
 
@@ -354,20 +379,24 @@ Use a **mobile-first** approach: write default styles for mobile, then use `min-
 ### Covered
 
 **Module 1 — JS Fundamentals**
+
 - `let` / `const` / `var` and block scope
 - Array higher-order methods: `.filter()`, `.map()`, `.reduce()`
 
 **Module 2 — OOP**
+
 - Classes and constructors
 - Private instance fields (`#`)
 - Encapsulation
 
 **Module 3 — HTML & CSS**
+
 - Flexbox layout
 - CSS Grid layout
 - Responsive design with `@media` queries
 
 **Module 4 — Async & APIs**
+
 - `async` / `await`
 - Async execution order and the event loop
 - `fetch` with `response.ok` error checking
@@ -382,20 +411,24 @@ Use a **mobile-first** approach: write default styles for mobile, then use `min-
 ### Not Covered
 
 **Module 1**
+
 - Closures
 - `var` hoisting in depth
 
 **Module 2**
+
 - Inheritance (`extends` / `super`)
 - Static class members
 - Prototypal inheritance
 
 **Module 3**
+
 - Semantic HTML
 - CSS custom properties (provided, not written)
 - CSS animations and transitions
 
 **Module 4**
+
 - `.then()` / `.catch()` Promise chaining
 - `Promise.all()`
 - Rendering a detail/single-item view
